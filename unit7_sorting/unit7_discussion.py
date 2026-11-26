@@ -15,6 +15,7 @@ understanding of algorithm efficiency and behavior.
 
 import random
 from copy import deepcopy
+import json
 
 
 def bubble_sort(lst: list):
@@ -159,6 +160,57 @@ def demo_sort(low=1, high=500, count=20, lst: list | None = None):
     print(f"Merge Sort Matches Python Sorted output: {m_sort == sorted_orig}")
 
 
+def merge_sort_by_key(lst, sort_key):
+    # if the length of the list is greater than 1, we need to split again
+    # whole list
+    if len(lst) > 1:
+        # determine the midpoint of the list
+        mid = (len(lst) - 1) // 2
+
+        # pass only the lower portion of the list to merge sort, will return sorted
+        left = merge_sort_by_key(lst[: mid + 1], sort_key)
+        # pass only the uppoer portion of the list to merge sort, will return sorted
+        right = merge_sort_by_key(lst[mid + 1 :], sort_key)
+
+        # merge left and right returned list, creating one sorted list to return
+        merged = merge_by_key(left, right, sort_key)
+
+        return merged
+    else:
+        # if len of the list is 1 or 0, just return the list (this handles empty lists)
+        return lst
+
+
+def merge_by_key(left, right, sort_key):
+    # both pointers start at index 0
+    left_ptr = 0
+    right_ptr = 0
+
+    merged = []
+    while left_ptr < len(left) and right_ptr < len(right):
+        if left[left_ptr][sort_key] < right[right_ptr][sort_key]:
+            merged.append(left[left_ptr])
+            left_ptr += 1
+        elif right[right_ptr][sort_key] < left[left_ptr][sort_key]:
+            merged.append(right[right_ptr])
+            right_ptr += 1
+        else:
+            merged.append(left[left_ptr])
+            merged.append(right[right_ptr])
+            left_ptr += 1
+            right_ptr += 1
+
+    while left_ptr < len(left):
+        merged.append(left[left_ptr])
+        left_ptr += 1
+    while right_ptr < len(right):
+        merged.append(right[right_ptr])
+        right_ptr += 1
+
+    # return merged, sorted list
+    return merged
+
+
 def main():
     print("=== UNIT 7: SORTING ALGORITHMS ===")
 
@@ -234,6 +286,77 @@ def main():
     # Merge sort works as intended, partitioning the list until each partition
     # is a single index. Then the partitions are merged in a sorted order. Reverse sorted list
     # do not break the original flow of the merge sort algorithm
+
+    print("\n=== REAL WORLD SCENARIO ===")
+    print("TODO: Create a real world sorting example.")
+
+    # often when data is pulled from a source (database, another api, etc) it is unsorted
+    metacritic = {
+        "meta": {"status": 200, "total_results": 7, "page": 1, "platform_filter": "PC"},
+        "results": [
+            {
+                "id": 4012,
+                "title": "Cyberpunk 2077: Phantom Liberty",
+                "release_year": 2023,
+                "metascore": 89,
+                "user_score": 7.8,
+                "genres": ["RPG", "Action"],
+            },
+            {
+                "id": 1094,
+                "title": "Elden Ring",
+                "release_year": 2022,
+                "metascore": 94,
+                "user_score": 8.1,
+                "genres": ["Action RPG"],
+            },
+            {
+                "id": 8831,
+                "title": "Starfield",
+                "release_year": 2023,
+                "metascore": 85,
+                "user_score": 6.8,
+                "genres": ["RPG", "Sci-Fi"],
+            },
+            {
+                "id": 5520,
+                "title": "Baldur's Gate 3",
+                "release_year": 2023,
+                "metascore": 96,
+                "user_score": 9.2,
+                "genres": ["RPG", "Strategy"],
+            },
+            {
+                "id": 9910,
+                "title": "Hollow Knight: Silksong",
+                "release_year": 2026,
+                "metascore": 0,
+                "user_score": None,
+                "genres": ["Metroidvania"],
+            },
+            {
+                "id": 3102,
+                "title": "Redfall",
+                "release_year": 2023,
+                "metascore": 56,
+                "user_score": 3.4,
+                "genres": ["FPS"],
+            },
+            {
+                "id": 7741,
+                "title": "Hades II",
+                "release_year": 2025,
+                "metascore": 94,
+                "user_score": 8.9,
+                "genres": ["Roguelike", "Action"],
+            },
+        ],
+    }
+
+    metacritic["results"] = merge_sort_by_key(metacritic["results"], "metascore")
+
+    print("Sort metacritic API results by review score:")
+    print(json.dumps(metacritic, indent=4))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,132 @@
+=== UNIT 7: SORTING ALGORITHMS ===
+
+=== DATASET #1 ===
+TODO: Create an unsorted dataset and test both sorting algorithms.
+Original:      [14, 217, 230, 440, 279, 106, 347, 372, 43, 391, 349, 72, 346, 21, 183, 132, 401, 242, 243, 493]
+Bubble Sorted: [14, 21, 43, 72, 106, 132, 183, 217, 230, 242, 243, 279, 346, 347, 349, 372, 391, 401, 440, 493]
+Bubble Sort Matches Python Sorted output: True
+Merge Sorted:  [14, 21, 43, 72, 106, 132, 183, 217, 230, 242, 243, 279, 346, 347, 349, 372, 391, 401, 440, 493]
+Merge Sort Matches Python Sorted output: True
+
+=== DATASET #2 ===
+TODO: Create a second dataset and compare sorting results.
+Original:      [1633, 1209, 1648, 1931, 1066, 1276, 1595, 1109, 1667, 1433, 1857, 1485, 1939, 1720, 1188, 1956, 1146, 1643, 1487, 1632, 1847, 1179, 1032, 1832, 1995, 1665, 1106, 1306, 1638, 1720, 1668, 1192, 1128, 1241, 1181, 1505, 1557, 1630, 1493, 1888]
+Bubble Sorted: [1032, 1066, 1106, 1109, 1128, 1146, 1179, 1181, 1188, 1192, 1209, 1241, 1276, 1306, 1433, 1485, 1487, 1493, 1505, 1557, 1595, 1630, 1632, 1633, 1638, 1643, 1648, 1665, 1667, 1668, 1720, 1720, 1832, 1847, 1857, 1888, 1931, 1939, 1956, 1995]
+Bubble Sort Matches Python Sorted output: True
+Merge Sorted:  [1032, 1066, 1106, 1109, 1128, 1146, 1179, 1181, 1188, 1192, 1209, 1241, 1276, 1306, 1433, 1485, 1487, 1493, 1505, 1557, 1595, 1630, 1632, 1633, 1638, 1643, 1648, 1665, 1667, 1668, 1720, 1720, 1832, 1847, 1857, 1888, 1931, 1939, 1956, 1995]
+Merge Sort Matches Python Sorted output: True
+
+=== EDGE CASE TESTS ===
+TODO: Demonstrate and explain edge cases.
+
+Sort an empty list:
+
+Original:      []
+Bubble Sorted: []
+Bubble Sort Matches Python Sorted output: True
+Merge Sorted:  []
+Merge Sort Matches Python Sorted output: True
+
+Sort a pre-sorted list:
+
+Original:      [2, 4, 6, 8, 10, 12, 14, 16, 18]
+Bubble Sorted: [2, 4, 6, 8, 10, 12, 14, 16, 18]
+Bubble Sort Matches Python Sorted output: True
+Merge Sorted:  [2, 4, 6, 8, 10, 12, 14, 16, 18]
+Merge Sort Matches Python Sorted output: True
+
+Sort a reverse-sorted list:
+
+Original:      [20, 18, 16, 14, 12, 10, 8, 6, 4]
+Bubble Sorted: [4, 6, 8, 10, 12, 14, 16, 18, 20]
+Bubble Sort Matches Python Sorted output: True
+Merge Sorted:  [4, 6, 8, 10, 12, 14, 16, 18, 20]
+Merge Sort Matches Python Sorted output: True
+
+=== REAL WORLD SCENARIO ===
+TODO: Create a real world sorting example.
+Sort metacritic API results by review score:
+{
+    "meta": {
+        "status": 200,
+        "total_results": 7,
+        "page": 1,
+        "platform_filter": "PC"
+    },
+    "results": [
+        {
+            "id": 9910,
+            "title": "Hollow Knight: Silksong",
+            "release_year": 2026,
+            "metascore": 0,
+            "user_score": null,
+            "genres": [
+                "Metroidvania"
+            ]
+        },
+        {
+            "id": 3102,
+            "title": "Redfall",
+            "release_year": 2023,
+            "metascore": 56,
+            "user_score": 3.4,
+            "genres": [
+                "FPS"
+            ]
+        },
+        {
+            "id": 8831,
+            "title": "Starfield",
+            "release_year": 2023,
+            "metascore": 85,
+            "user_score": 6.8,
+            "genres": [
+                "RPG",
+                "Sci-Fi"
+            ]
+        },
+        {
+            "id": 4012,
+            "title": "Cyberpunk 2077: Phantom Liberty",
+            "release_year": 2023,
+            "metascore": 89,
+            "user_score": 7.8,
+            "genres": [
+                "RPG",
+                "Action"
+            ]
+        },
+        {
+            "id": 1094,
+            "title": "Elden Ring",
+            "release_year": 2022,
+            "metascore": 94,
+            "user_score": 8.1,
+            "genres": [
+                "Action RPG"
+            ]
+        },
+        {
+            "id": 7741,
+            "title": "Hades II",
+            "release_year": 2025,
+            "metascore": 94,
+            "user_score": 8.9,
+            "genres": [
+                "Roguelike",
+                "Action"
+            ]
+        },
+        {
+            "id": 5520,
+            "title": "Baldur's Gate 3",
+            "release_year": 2023,
+            "metascore": 96,
+            "user_score": 9.2,
+            "genres": [
+                "RPG",
+                "Strategy"
+            ]
+        }
+    ]
+}
