@@ -1,0 +1,78 @@
+=== UNIT 8: BREADTH-FIRST SEARCH ===
+
+=== GRAPH STRUCTURE ===
+TODO: Create and display a graph.
+
+Graph 1 Representation:
+
+          A  B
+          |\ |
+          | \|
+          C  D
+           \ |
+            \|
+             E -- F
+
+
+Social Network Graph (8 Vertices, 11 Edges)
+
+         [Evan]
+         /    \
+    [Bob] ---- [Diana] ---- [Hannah]
+       \        /               |
+        \      /                |
+        [Alice]                 |
+           |                    |
+           |                    |
+        [Charlie] ---------- [Grace]
+            \                   /
+             \---- [Frank] ----/
+
+
+=== BFS TRAVERSAL ===
+TODO: Perform and explain BFS traversal.
+
+When traversing the first graph starting with 'D', below is the traversal order:
+D -> A -> B -> E -> C -> F
+
+When traversing the social network starting with 'Alice', below is the traversal order:
+Alice -> Bob -> Charlie -> Diana -> Evan -> Frank -> Grace -> Hannah
+
+After adding a new Person to the graph, connected only to Frank, we can run BFS again and see the new traversal below:
+Alice -> Bob -> Charlie -> Diana -> Evan -> Frank -> Grace -> Hannah -> Zeke
+
+=== EDGE CASE TESTS ===
+TODO: Demonstrate and explain edge cases.
+
+--- Disconnected Node
+Jeffrey was added to social network as a disconnected node. Traversing starting at Alice *should not* have Jeffrey in the list:
+Alice -> Bob -> Charlie -> Diana -> Evan -> Frank -> Grace -> Hannah -> Zeke
+
+--- Start Node Does Not Exist
+Start vertex TEST was not found in the graph
+Calling bfs() starting at a node that doesn't exist returns the following: None
+
+=== REAL WORLD SCENARIO ===
+
+Create Social Network:
+
+Alice [Person]: Bob, Charlie, Diana, Target
+Bob [Person]: Alice, Diana, Evan
+Charlie [Person]: Alice, Frank, Grace, Target
+Diana [Person]: Alice, Bob, Evan, Hannah
+Evan [Person]: Bob, Diana, Spokane Volleyball
+Frank [Person]: Charlie, Grace
+Grace [Person]: Charlie, Frank, Hannah, Target
+Hannah [Person]: Diana, Grace
+Jeffrey [Person]: 
+Spokane Volleyball [Group]: Evan
+Target [Business]: Alice, Grace, Charlie
+
+
+Traverse the Network via BFS
+
+  Start with Grace:
+  ['Grace', 'Charlie', 'Frank', 'Hannah', 'Target', 'Alice', 'Diana', 'Bob', 'Evan', 'Spokane Volleyball']
+
+  Start with Spokane Volleyball:
+  ['Spokane Volleyball', 'Evan', 'Bob', 'Diana', 'Alice', 'Hannah', 'Charlie', 'Target', 'Grace', 'Frank']
